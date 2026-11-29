@@ -25,5 +25,17 @@
         "baseURL": "https://litellm.aquamorph.com/v1"
       }
     }
+  }{{ if eq .chezmoi.os "darwin" }},
+  "mcp": {
+    "servers": {
+      "solidcraft": {
+        "type": "local",
+        "command": [
+          "/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli",
+          "mcp"
+        ]
+      }
+    }
   }
+{{- end }}
 }
