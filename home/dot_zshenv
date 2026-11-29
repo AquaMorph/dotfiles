@@ -1,0 +1,4 @@
+# Homebrew Rustup is keg-only; make Cargo available to non-interactive zsh too.
+if [[ -x /opt/homebrew/opt/rustup/bin/cargo && ":$PATH:" != *:/opt/homebrew/opt/rustup/bin:* ]]; then
+  export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+fi
