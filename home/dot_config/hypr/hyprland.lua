@@ -47,5 +47,11 @@ hl.window_rule({
   workspace = "10",
 })
 
+hl.window_rule({
+  name = "brick-workspace",
+  match = { class = "^com\\.aquamorph\\.brick$" },
+  workspace = "4 silent",
+})
+
 require("bind-all")
 require("bind-framework")
