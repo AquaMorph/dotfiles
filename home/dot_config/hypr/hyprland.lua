@@ -33,6 +33,11 @@ hl.config({
   misc = {
     force_default_wallpaper = 0,
   },
+
+  ecosystem = {
+    no_donation_nag = true,
+    no_update_news = true,
+  },
 })
 
 hl.window_rule({
