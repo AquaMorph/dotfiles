@@ -64,23 +64,25 @@ function passUpdate {
 
 # Checks if a program is installed and if it is runs an updater script
 function updateProgram {
-    if command -v $1 &> /dev/null; then
-	sh $2
+    if command -v "$1" &> /dev/null; then
+	bash "$2"
     fi
 }
 
-# Manually installed programs updater
+# Manually installed programs updater; run sequentially so sudo prompts
+# and installer output do not interleave
 function manualUpdate {
     if command -v dnf &> /dev/null; then
 	echo Updating manually installed programs...
 	SCRIPT_PATH="$HOME/bin/installers"
-	updateProgram bitwig-studio $SCRIPT_PATH/bitwig-install.sh &
-	updateProgram /opt/dragonframe5/bin/Dragonframe $SCRIPT_PATH/dragonframe-install.sh &
-	updateProgram reaper $SCRIPT_PATH/reaper-install.sh &
-	updateProgram /opt/resolve/bin/resolve $SCRIPT_PATH/resolve-install.sh &
-	updateProgram /opt/keeweb/keeweb $SCRIPT_PATH/keeweb-install.sh &
-	updateProgram yabridgectl $SCRIPT_PATH/yabridge-install.sh &
-	wait
+	local failed=0
+	updateProgram bitwig-studio "$SCRIPT_PATH/bitwig-install.sh" || failed=1
+	updateProgram /opt/dragonframe5/bin/Dragonframe "$SCRIPT_PATH/dragonframe-install.sh" || failed=1
+	updateProgram reaper "$SCRIPT_PATH/reaper-install.sh" || failed=1
+	updateProgram /opt/resolve/bin/resolve "$SCRIPT_PATH/resolve-install.sh" || failed=1
+	updateProgram /opt/keeweb/keeweb "$SCRIPT_PATH/keeweb-install.sh" || failed=1
+	updateProgram yabridgectl "$SCRIPT_PATH/yabridge-install.sh" || failed=1
+	return "$failed"
     fi
 }
 
