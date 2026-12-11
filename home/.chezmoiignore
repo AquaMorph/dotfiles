@@ -48,7 +48,7 @@ bin/audio/synth-power-prompt.sh
 bin/video/cr3todng.sh
 {{ else -}}
 # Homebrew dependencies are only managed on macOS.
-.brewfile
+.Brewfile
 .zshenv
 
 # macOS OrcaSlicer uses a symlink to the shared Linux-style profile directory.
