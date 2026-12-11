@@ -1,6 +1,7 @@
-configparser
-todoist-python
-tbapy
 holidays
 i3ipc
 pyautogui
+python-dateutil
+requests
+tbapy
+todoist-api-python
