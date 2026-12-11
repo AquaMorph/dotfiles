@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/bin/bash
 
 # Script to bring up a prompt to set synth power state.
 
@@ -9,7 +9,7 @@ selected=$(echo -e "${current}\n${off}\n${on}" | rofi -dmenu -p \
 	   'Change synth power' -theme ~/.config/rofi/themes/aqua)
 
 if [ "$selected" == "$off" ]; then
-    python ~/.config/scripts/audio/synth-power.py -o
+    python3 ~/bin/audio/synth-power.py -o
 elif [ "$selected" == "$on" ]; then
-    python ~/.config/scripts/audio/synth-power.py -d
+    python3 ~/bin/audio/synth-power.py -d
 fi

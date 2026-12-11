@@ -10,5 +10,5 @@ WantedBy=dev-snd-by\x2did-usb\x2dExpert_Sleepers_Ltd_ES\x2d9\x2d01.device
 [Service]
 Type=oneshot
 RemainAfterExit=true
-ExecStart=%h/.config/scripts/audio/es9start.sh
-ExecStop=%h/.config/scripts/audio/es9stop.sh
+ExecStart=%h/bin/audio/es9start.sh
+ExecStop=%h/bin/audio/es9stop.sh

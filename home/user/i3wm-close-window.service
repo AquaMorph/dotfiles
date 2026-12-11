@@ -3,7 +3,7 @@ Description=i3wm close window service
 
 [Service]
 RemainAfterExit=true
-ExecStart=python %h/.config/scripts/desktop/i3wm-close-window.py
+ExecStart=/usr/bin/python3 %h/bin/desktop/i3wm-close-window.py
 Restart=always
 RestartSec=1
 
