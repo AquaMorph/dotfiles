@@ -1,3 +1,7 @@
+# Python bytecode caches are build artifacts, never dotfiles.
+**/__pycache__
+**/*.py[cod]
+
 {{ if eq .chezmoi.os "darwin" -}}
 # Linux desktop configuration
 .config/g13
