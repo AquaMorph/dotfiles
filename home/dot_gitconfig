@@ -19,3 +19,6 @@
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
+[hook "no-ai-coauthor"]
+	event = commit-msg
+	command = ~/bin/git-no-ai-coauthor.sh
