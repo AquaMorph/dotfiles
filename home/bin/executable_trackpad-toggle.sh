@@ -4,13 +4,13 @@
 id=$(xinput list --id-only 'SynPS/2 Synaptics TouchPad')
 
 # Enables TrackPad
-trackpadEnable() {
+function trackpadEnable() {
     xinput set-prop $id "Device Enabled" 1
     exit
 }
 
 # Disables TrackPad
-trackpadDisable() {
+function trackpadDisable() {
     xinput set-prop $id "Device Enabled" 0
     exit
 }

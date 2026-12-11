@@ -4,7 +4,9 @@
 
 import argparse
 import configparser
-import os,sys,inspect
+import os
+import sys
+import inspect
 currentDir = os.path.dirname(os.path.abspath(
     inspect.getfile(inspect.currentframe())))
 parentDir = os.path.dirname(currentDir)

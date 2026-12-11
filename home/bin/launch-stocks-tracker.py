@@ -1,4 +1,7 @@
-import datetime, holidays, os
+#!/usr/bin/env python3
+import datetime
+import os
+import holidays
 from dateutil.tz import tzlocal
 
 tz = tzlocal()

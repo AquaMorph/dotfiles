@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
-import i3ipc, os
+import os
+import i3ipc
 
 def onWindowClose(conn, win):
     if(win.ipc_data['container']['window_properties']['class'] == 'Bitwig Studio'):

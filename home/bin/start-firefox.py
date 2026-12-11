@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 
 from i3ipc import Connection, Event
-import os, time
+import os
+import time
 
 # moveWindowToWorkspace() moves a given window to a given workspace.
 def moveWindowToWorkspace(window, workspace):
