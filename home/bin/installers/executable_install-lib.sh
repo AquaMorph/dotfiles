@@ -26,7 +26,9 @@ function versionGreater() {
 
 # Check if installed to the most recent version.
 function checkUptoDate() {
-    if versionGreater $2 $3; then
+    # versionGreater returns 0 for equal, 1 for newer, 2 for older.
+    versionGreater "$2" "$3"
+    if [[ $? -ne 2 ]]; then
 	echo $1 is up to date. Installed version $2 web version $3
 	exit
     else
