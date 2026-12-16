@@ -5,15 +5,15 @@ local clickthrough = require("clickthrough")
 local spaces = require("hs.spaces")
 local log = hs.logger.new("placement", "info")
 local monitors = {
-    main = "CBBC3C70-2EE1-4D28-8B7D-DC03A186F6EB", -- DELL P2715Q (2)
-    portrait = "22CE41A6-C177-4B4D-85D3-43337F9566E8", -- DELL P2715Q (1)
+    landscape = "22CE41A6-C177-4B4D-85D3-43337F9566E8", -- DELL P2715Q (1)
+    portrait = "CBBC3C70-2EE1-4D28-8B7D-DC03A186F6EB", -- DELL P2715Q (2)
     right = "3C0512D4-DAFF-4EE2-8CC8-8EA148E1ECB0", -- T24i-2L
 }
 
 -- Desktop numbers are per monitor, excluding native fullscreen Spaces.
 -- Frames are fractions of the entire display, including the menu bar area.
 local rules = {
-    {app = "com.mitchellh.ghostty", monitor = "main", desktop = 1,
+    {app = "com.mitchellh.ghostty", monitor = "landscape", desktop = 1,
         frame = {0, 30 / 1890, 1, 1860 / 1890}},
     {app = "io.robbie.HomeAssistant", monitor = "portrait", desktop = 1,
         frame = {0, 30 / 3360, 1, 1665 / 3360}},
@@ -26,9 +26,9 @@ local rules = {
     {app = "com.brave.Browser", monitor = "right", desktop = 1,
         frame = {0, 30 / 1080, 1, 1050 / 1080}, singleOccupancy = true},
     -- Steam's library is owned by Steam Helper, not the launcher process.
-    {app = "com.valvesoftware.steam", monitor = "main", desktop = 5,
+    {app = "com.valvesoftware.steam", monitor = "landscape", desktop = 2,
         frame = {0, 0, 1, 1}},
-    {name = "Steam Helper", monitor = "main", desktop = 5,
+    {name = "Steam Helper", monitor = "landscape", desktop = 2,
         frame = {0, 0, 1, 1}},
 }
 
