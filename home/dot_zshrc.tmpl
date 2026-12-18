@@ -126,6 +126,34 @@ _mr_checkout() {
   "$cli" "$kind" checkout "$id"
 }
 alias mr='_mr_checkout'
+_git_switch_branch() {
+  emulate -L zsh
+  local branches selected picker_status
+
+  if [[ $(git rev-parse --is-inside-work-tree 2>/dev/null) != true ]]; then
+    print -u2 'gs: run this inside a Git worktree.'
+    return 1
+  fi
+  if ! command -v fzf >/dev/null; then
+    print -u2 'gs: fzf is required.'
+    return 1
+  fi
+
+  branches=$(git for-each-ref --sort=-committerdate --format='%(refname:lstrip=2)' refs/heads/) || return
+  if [[ -z "$branches" ]]; then
+    print 'gs: no local branches in this repository.'
+    return 0
+  fi
+
+  selected=$(fzf --no-multi --prompt='Branch> ' <<< "$branches") || {
+    picker_status=$?
+    (( picker_status == 1 || picker_status == 130 )) && return 0
+    return "$picker_status"
+  }
+  [[ -n "$selected" ]] || return 0
+  git switch --no-guess -- "$selected"
+}
+alias gs='_git_switch_branch'
 alias c='git commit -m'
 alias a='git add'
 alias ga='git add -A'
