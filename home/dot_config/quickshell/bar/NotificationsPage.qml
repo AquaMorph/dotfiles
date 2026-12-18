@@ -6,6 +6,8 @@ Column {
 
     required property var service
 
+    signal closeRequested()
+
     spacing: Theme.moduleSpacing
 
     component NotificationButton: Button {
@@ -39,7 +41,10 @@ Column {
             }
             visible: root.service.items.length > 0
             text: "Clear all"
-            onClicked: root.service.dismiss()
+            onClicked: {
+                root.service.dismiss();
+                root.closeRequested();
+            }
         }
     }
 
@@ -81,6 +86,19 @@ Column {
                     width: parent.width
                     height: details.implicitHeight + Theme.contentPadding * 2
                     color: Theme.track
+
+                    Button {
+                        id: openButton
+                        anchors.fill: parent
+                        visible: card.modelData.hasDefaultAction
+                        Accessible.name: qsTr("Open notification: %1").arg(
+                            card.modelData.summary || card.modelData.app || qsTr("Notification"))
+                        background: Rectangle {
+                            color: openButton.down || openButton.hovered || openButton.visualFocus
+                                ? Theme.secondary : "transparent"
+                        }
+                        onClicked: root.service.open(card.modelData)
+                    }
 
                     Rectangle {
                         width: Theme.activeLineWidth

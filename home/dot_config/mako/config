@@ -37,3 +37,6 @@ output=""
 layer=top
 anchor=top-right
 
+# Let Quickshell show notifications without Mako's pop-up banners.
+[summary~=.*]
+invisible=1

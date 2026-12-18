@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Services.UPower
 
 PopupWindow {
@@ -53,6 +54,16 @@ PopupWindow {
         ? contentLoader.item.implicitHeight + Theme.popupPadding * 2 : 100
     color: "transparent"
 
+    HyprlandFocusGrab {
+        windows: [root]
+        active: root.visible && root.page === "notifications"
+            && !!Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE")
+        onCleared: {
+            if (root.page === "notifications")
+                root.visible = false;
+        }
+    }
+
     anchor {
         item: root.anchorItem
         edges: Edges.Bottom | Edges.Right
@@ -95,6 +106,7 @@ PopupWindow {
 
         NotificationsPage {
             service: root.notifications
+            onCloseRequested: root.visible = false
         }
     }
 

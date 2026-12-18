@@ -11,6 +11,7 @@ PanelWindow {
     property var battery: UPower.displayDevice
     property var hardware
     property var notifications
+    property bool showNotificationToasts: false
     property bool isWayland: Quickshell.env("XDG_SESSION_TYPE") === "wayland"
         || (!Quickshell.env("XDG_SESSION_TYPE") && !!Quickshell.env("WAYLAND_DISPLAY"))
 
@@ -39,6 +40,28 @@ PanelWindow {
         battery: bar.battery
         clock: clock
         notifications: bar.notifications
+    }
+
+    NotificationToast {
+        id: notificationToast
+        service: bar.notifications
+        anchor.item: notificationBlock
+    }
+
+    Connections {
+        target: bar.notifications
+        function onNotificationArrived(item) {
+            if (bar.showNotificationToasts && !detailsPopup.visible)
+                notificationToast.showNotification(item);
+        }
+    }
+
+    Connections {
+        target: detailsPopup
+        function onVisibleChanged() {
+            if (detailsPopup.visible)
+                notificationToast.visible = false;
+        }
     }
 
     Row {

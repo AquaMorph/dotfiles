@@ -1,6 +1,10 @@
 import Quickshell
 
 ShellRoot {
+    id: root
+
+    readonly property string barScreen: Quickshell.env("QUICKSHELL_BAR_SCREEN")
+
     HardwareService {
         id: hardwareService
     }
@@ -15,8 +19,8 @@ ShellRoot {
         Bar {
             required property var modelData
             screen: modelData
-            visible: !Quickshell.env("QUICKSHELL_BAR_SCREEN")
-                || modelData.name === Quickshell.env("QUICKSHELL_BAR_SCREEN")
+            visible: !root.barScreen || modelData.name === root.barScreen
+            showNotificationToasts: root.barScreen ? visible : modelData === Quickshell.screens[0]
             hardware: hardwareService
             notifications: notificationService
         }
