@@ -77,6 +77,55 @@ alias or="${OPENCODE} --continue"
 
 # Git
 gr() { git rebase -i HEAD~$1; }
+_mr_checkout() {
+  emulate -L zsh
+  setopt pipefail
+  local remote cli kind id_field endpoint rows selected id dependency picker_status
+
+  if [[ $(git rev-parse --is-inside-work-tree 2>/dev/null) != true ]]; then
+    print -u2 'mr: run this inside a Git worktree.'
+    return 1
+  fi
+
+  remote=$(git remote get-url origin 2>/dev/null) || remote=''
+  case "$remote" in
+    (https://github.com/*|git@github.com:*|ssh://git@github.com/*)
+      cli=gh kind=pr id_field=number
+      endpoint='repos/{owner}/{repo}/pulls?state=open&per_page=100'
+      ;;
+    (*)
+      cli=glab kind=mr id_field=iid
+      endpoint='projects/:fullpath/merge_requests?state=opened&per_page=100'
+      ;;
+  esac
+
+  for dependency in "$cli" fzf jq; do
+    if ! command -v "$dependency" >/dev/null; then
+      print -u2 "mr: $dependency is required."
+      return 1
+    fi
+  done
+
+  rows=$("$cli" api --paginate "$endpoint" |
+    jq -r --arg id "$id_field" '.[] | [.[$id], .title] | @tsv') || return
+  if [[ -z "$rows" ]]; then
+    print 'mr: no open review requests in this repository.'
+    return 0
+  fi
+
+  selected=$(fzf --no-multi --prompt='Review request> ' <<< "$rows") || {
+    picker_status=$?
+    (( picker_status == 1 || picker_status == 130 )) && return 0
+    return "$picker_status"
+  }
+  id=${selected%%$'\t'*}
+  if [[ "$id" != <-> ]]; then
+    print -u2 'mr: could not read the selected request number.'
+    return 1
+  fi
+  "$cli" "$kind" checkout "$id"
+}
+alias mr='_mr_checkout'
 alias c='git commit -m'
 alias a='git add'
 alias ga='git add -A'
