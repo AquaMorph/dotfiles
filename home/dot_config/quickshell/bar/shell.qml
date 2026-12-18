@@ -5,6 +5,10 @@ ShellRoot {
         id: hardwareService
     }
 
+    NotificationService {
+        id: notificationService
+    }
+
     Variants {
         model: Quickshell.screens
 
@@ -14,6 +18,7 @@ ShellRoot {
             visible: !Quickshell.env("QUICKSHELL_BAR_SCREEN")
                 || modelData.name === Quickshell.env("QUICKSHELL_BAR_SCREEN")
             hardware: hardwareService
+            notifications: notificationService
         }
     }
 }

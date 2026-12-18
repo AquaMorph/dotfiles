@@ -10,6 +10,7 @@ PopupWindow {
     property var source
     property var battery
     property var clock
+    property var notifications
     property var anchorItem: null
     property string page: ""
 
@@ -74,6 +75,7 @@ PopupWindow {
             sourceComponent: root.page === "clock" ? clockPage
                 : root.page === "audio" ? audioPage
                 : root.page === "network" ? networkPage
+                : root.page === "notifications" ? notificationsPage
                 : batteryPage
         }
 
@@ -85,6 +87,14 @@ PopupWindow {
             }
             height: Theme.activeLineWidth
             color: Theme.accent
+        }
+    }
+
+    Component {
+        id: notificationsPage
+
+        NotificationsPage {
+            service: root.notifications
         }
     }
 

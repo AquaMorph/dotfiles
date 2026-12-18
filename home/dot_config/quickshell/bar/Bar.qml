@@ -10,6 +10,7 @@ PanelWindow {
     property var source: Pipewire.defaultAudioSource
     property var battery: UPower.displayDevice
     property var hardware
+    property var notifications
     property bool isWayland: Quickshell.env("XDG_SESSION_TYPE") === "wayland"
         || (!Quickshell.env("XDG_SESSION_TYPE") && !!Quickshell.env("WAYLAND_DISPLAY"))
 
@@ -37,6 +38,7 @@ PanelWindow {
         source: bar.source
         battery: bar.battery
         clock: clock
+        notifications: bar.notifications
     }
 
     Row {
@@ -88,6 +90,21 @@ PanelWindow {
         }
 
         Tray { barWindow: bar }
+
+        Block {
+            id: notificationBlock
+            visible: bar.notifications.available
+            interactive: true
+            text: "\uf0f3"
+            secondaryText: bar.notifications.items.length ? String(bar.notifications.items.length) : ""
+            blockColor: bar.notifications.items.some(item => item.critical) ? Theme.urgent : Theme.primary
+            Accessible.name: "Notifications: " + bar.notifications.items.length + " active"
+            Accessible.role: Accessible.Button
+            onClicked: mouse => {
+                if (mouse.button === Qt.LeftButton)
+                    detailsPopup.toggle("notifications", notificationBlock);
+            }
+        }
 
         ClockBlock {
             clock: clock
