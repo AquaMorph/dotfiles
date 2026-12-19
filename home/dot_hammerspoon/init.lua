@@ -1,6 +1,7 @@
 -- Placement rules inferred from the running windows on this Mac.
 require("hs.ipc")
 local clickthrough = require("clickthrough")
+local keepawake = require("keepawake")
 
 local spaces = require("hs.spaces")
 local log = hs.logger.new("placement", "info")

@@ -76,6 +76,24 @@ The script is safe to rerun but does not back up previous values or run
 automatically during `chezmoi apply`. Log out and back in if changes are not
 visible.
 
+### Keep-awake widget
+
+Hammerspoon provides a moon/sun menu-bar widget. Click it to toggle
+**Keep awake**, keep the Mac awake indefinitely, or choose a 15, 30, 60, 120,
+or 240-minute timer. **Custom timer...** accepts 1-10080 minutes (up to a week).
+The moon means normal sleep is allowed; the sun means keep-awake is active.
+When a timer is running, the remaining minutes appear beside the sun.
+Selecting another duration replaces the timer; **Allow sleep now** cancels it.
+
+This prevents idle system sleep, but still lets the display turn off and the
+screen lock normally. Timer expiry restores normal sleep behavior, rather than
+forcing immediate sleep, and other apps may still prevent sleep. It does not
+override lid-close, manual sleep, or macOS safety behavior. Reloading or quitting
+Hammerspoon cancels keep-awake mode. Permanent power settings are unchanged.
+
+After applying the dotfiles, use Hammerspoon's **Reload Config** menu item (or
+**Windows → Reload configuration**) to load the widget.
+
 ### Window focus
 
 Hover focus is disabled in AeroSpace. Leave AutoRaise stopped so moving the
