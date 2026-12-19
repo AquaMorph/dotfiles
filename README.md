@@ -2,6 +2,30 @@
 
 A collection of config files and scripts for Fedora GNU/Linux and macOS.
 
+## Git hooks
+
+Install this clone's repository checks and commit-message hook (requires Git
+with config-based hook support):
+
+```bash
+bash tools/install-hooks.sh
+```
+
+The commit-message hook requires `type(scope): lowercase description`, where
+the scope is optional and the type is `feat`, `fix`, `refactor`, `docs`, or
+`chore`. For example: `fix(zsh): correct branch selection`. The body may use
+uppercase text. The hook also rejects Claude/Anthropic co-author trailers.
+
+To enable only the commit-message hook without the pre-commit checks:
+
+```bash
+git config --local hook.repo-commit-msg.event commit-msg
+git config --local hook.repo-commit-msg.command 'python3 tools/check.py commit-msg'
+```
+
+Hooks must be installed separately in each clone. These are local checks, not
+server-side enforcement; `git commit --no-verify` bypasses them.
+
 ## Linux installation
 
 ```bash
