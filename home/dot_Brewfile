@@ -19,6 +19,9 @@ brew "gnupg"
 # Web browser
 cask "brave-browser"
 
+# Video player
+cask "iina"
+
 # Nextcloud file sync
 cask "nextcloud"
 
